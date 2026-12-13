@@ -1,0 +1,1054 @@
+:root {
+  --royal: #272B96;
+  --navy: #042B51;
+  --lime: #A0D033;
+  --lime-dark: #7EB11A;
+  --lime-text: #1F3B00;
+  --amber: #F2A93B;
+  --amber-dark: #D98A1A;
+  --teal: #1599B8;
+  --berry: #B82B74;
+  --bg-cream: #F6F8FC;
+  --ink: #1C2733;
+  --muted: #5A6B7B;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --shadow-card: 0 14px 36px rgba(4, 43, 81, 0.14);
+  --shadow-soft: 0 6px 18px rgba(4, 43, 81, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Latar Belakang Satwa Nyata ---------- */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-photo {
+  position: absolute;
+  inset: -24px;
+  background-image: url("/static/images/bg-wildlife.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.12) brightness(0.86);
+  transform: scale(1.03);
+  transition: background-image 0.6s ease, transform 0.8s ease;
+}
+
+.bg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(160, 208, 51, 0.24), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(21, 153, 184, 0.28), transparent 42%),
+    linear-gradient(180deg, rgba(4, 43, 81, 0.72) 0%, rgba(18, 34, 82, 0.62) 48%, rgba(246, 248, 252, 0.88) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.bg-paws {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cg transform='translate(38 42) rotate(-18)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Cellipse cx='-11' cy='-7' rx='4' ry='5.5'/%3E%3Cellipse cx='-3.5' cy='-13' rx='4' ry='5.5'/%3E%3Cellipse cx='4.5' cy='-13' rx='4' ry='5.5'/%3E%3Cellipse cx='12' cy='-7' rx='4' ry='5.5'/%3E%3C/g%3E%3Cg transform='translate(116 118) rotate(20)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Cellipse cx='-11' cy='-7' rx='4' ry='5.5'/%3E%3Cellipse cx='-3.5' cy='-13' rx='4' ry='5.5'/%3E%3Cellipse cx='4.5' cy='-13' rx='4' ry='5.5'/%3E%3Cellipse cx='12' cy='-7' rx='4' ry='5.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Navbar Mengambang ala Hompimplay ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 12px 20px 0;
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(4, 43, 81, 0.86);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 28px rgba(4, 43, 81, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.28));
+}
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lime), #6FB71E);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  line-height: 1.05;
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-pill,
+.nav-cta {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 8px 15px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nav-pill {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+.nav-cta {
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 3px 0 #6A9A12;
+}
+
+.nav-cta:hover {
+  background: #aee03d;
+  transform: translateY(-2px);
+}
+
+.nav-pill:active,
+.nav-cta:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Layout Playground 2 Kolom ---------- */
+.playground {
+  width: 100%;
+  max-width: 1180px;
+  margin: 18px auto 14px;
+  padding: 0 20px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(320px, 0.96fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- Kolom Kiri: Chat Stage ---------- */
+.chat-card {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: min(79vh, 720px);
+  min-height: 520px;
+}
+
+@media (min-width: 961px) {
+  .chat-card {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--royal) 0%, #3941B8 100%);
+  border-bottom: 4px solid var(--lime);
+}
+
+.bot-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bot-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.status-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #5CE65C;
+  border: 2px solid var(--royal);
+}
+
+.chat-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-title {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.chat-subtitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-badge {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(160, 208, 51, 0.22);
+  color: #EAF9BF;
+  border: 1px solid rgba(160, 208, 51, 0.55);
+  flex-shrink: 0;
+}
+
+/* Progress strip */
+.progress-strip {
+  padding: 10px 20px 12px;
+  background: #F1F5FF;
+  border-bottom: 1px solid #DCE5FB;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--royal);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #D9E2FA;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lime), #20B89E);
+  transition: width 0.3s ease;
+}
+
+/* Area Pesan */
+.pesan-area {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    radial-gradient(circle at top right, rgba(160, 208, 51, 0.08), transparent 40%),
+    #FAFBFD;
+}
+
+.baris {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  animation: masuk 0.24s ease;
+}
+
+.baris.user {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #D9E5FF;
+  box-shadow: 0 2px 6px rgba(39, 43, 150, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.pesan {
+  max-width: 80%;
+  padding: 11px 15px;
+  font-size: 14.8px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pesan.bot {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid #E3E8F5;
+  border-radius: 20px 20px 20px 6px;
+  box-shadow: 0 3px 10px rgba(4, 43, 81, 0.05);
+}
+
+.pesan.user {
+  background: linear-gradient(135deg, var(--royal), #3D43B8);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 20px 20px 6px 20px;
+  box-shadow: 0 4px 12px rgba(39, 43, 150, 0.24);
+}
+
+/* Typing indicator */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--royal);
+  opacity: 0.45;
+  animation: blink 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+/* Tombol pilihan cepat ala hompimplay */
+.pilihan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 43px;
+  animation: masuk 0.24s ease;
+}
+
+.pilihan button {
+  font-family: inherit;
+  font-size: 13.8px;
+  font-weight: 800;
+  color: var(--navy);
+  background: #ffffff;
+  border: 2px solid #CED8F4;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #D8E0F5;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pilihan button:hover {
+  background: var(--lime);
+  border-color: var(--lime-dark);
+  color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #7EB11A;
+}
+
+.pilihan button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 13px 16px;
+  background: #ffffff;
+  border-top: 1.5px solid #E8EDF7;
+}
+
+.input-area input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 14.8px;
+  font-weight: 600;
+  padding: 11px 17px;
+  border: 2px solid #D8E0F0;
+  border-radius: 999px;
+  outline: none;
+  background: #F9FBFF;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.input-area input:focus {
+  background: #ffffff;
+  border-color: var(--royal);
+  box-shadow: 0 0 0 4px rgba(39, 43, 150, 0.12);
+}
+
+.input-area button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+  background: var(--amber);
+  border: none;
+  border-radius: 999px;
+  padding: 0 22px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--amber-dark);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.input-area button:hover {
+  background: #FFB647;
+  transform: translateY(-1px);
+}
+
+.input-area button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* ---------- Kolom Kanan: Widget Interaktif ---------- */
+.widgets-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.widget {
+  background: #ffffff;
+  border-radius: 26px;
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.widget-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.widget-head p {
+  margin: 2px 0 0;
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.head-chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #EEF2FF;
+  color: var(--royal);
+  white-space: nowrap;
+}
+
+.head-chip.chip-accent {
+  background: #ECFAE0;
+  color: #366400;
+}
+
+/* Widget 1: Spotlight Satwa (Terinspirasi kartu foto hompimplay) */
+.spotlight-media {
+  position: relative;
+  height: 185px;
+  overflow: hidden;
+  background: #0B2545;
+}
+
+.spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.spotlight-card:hover .spotlight-media img {
+  transform: scale(1.06);
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 43, 81, 0.38) 0%, rgba(4, 43, 81, 0.08) 45%, rgba(4, 43, 81, 0.88) 100%);
+}
+
+.spotlight-top-row {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Split pill badge terinspirasi two-tone card hompimplay */
+.split-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 11.5px;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.split-pill-left {
+  padding: 5px 10px;
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.split-pill-right {
+  padding: 5px 11px;
+  color: #ffffff;
+  background: var(--royal);
+}
+
+.split-pill.class-theme-1 .split-pill-right { background: #C22E79; }
+.split-pill.class-theme-2 .split-pill-right { background: #E38B17; }
+.split-pill.class-theme-3 .split-pill-right { background: #4F9A1A; }
+.split-pill.class-theme-4 .split-pill-right { background: #1089B1; }
+.split-pill.class-theme-5 .split-pill-right { background: #1B9E77; }
+.split-pill.class-theme-6 .split-pill-right { background: #6A44B8; }
+.split-pill.class-theme-7 .split-pill-right { background: #272B96; }
+
+.spotlight-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.spot-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(4, 43, 81, 0.65);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, transform 0.12s, color 0.15s;
+}
+
+.spot-arrow:hover {
+  background: var(--lime);
+  color: var(--navy);
+  transform: scale(1.08);
+}
+
+.spotlight-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  color: #ffffff;
+}
+
+.spotlight-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #DDF59C;
+}
+
+.spotlight-title {
+  margin: 2px 0 0;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.spotlight-body {
+  padding: 14px 16px 16px;
+}
+
+.spotlight-desc {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  font-weight: 600;
+  color: #364556;
+}
+
+/* Confidence Meter untuk Hasil Prediksi */
+.confidence-wrap {
+  background: #F4F7FF;
+  border: 1.5px solid #DCE5FA;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.confidence-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--royal);
+  margin-bottom: 6px;
+}
+
+.confidence-bar {
+  height: 9px;
+  border-radius: 999px;
+  background: #DCE5FA;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lime), #1599B8);
+  transition: width 0.45s ease;
+}
+
+.confidence-others {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tag-chip {
+  font-size: 11.8px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F2F5FA;
+  color: #344455;
+  border: 1px solid #E1E7F2;
+}
+
+.spotlight-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.widget-cta,
+.widget-ghost {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.widget-cta {
+  flex: 1;
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 3px 0 #79AD16;
+}
+
+.widget-cta:hover {
+  background: #aee03d;
+  transform: translateY(-2px);
+}
+
+.widget-ghost {
+  background: #EEF2FF;
+  color: var(--royal);
+}
+
+.widget-ghost:hover {
+  background: #DFE7FF;
+  transform: translateY(-2px);
+}
+
+/* Widget 2: Jelajah 7 Kelas (Kartu Warna + Thumbnail Asli) */
+.classes-card {
+  padding: 15px 16px 16px;
+}
+
+.kelas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.kelas-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.14s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.kelas-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.kelas-tile.active {
+  border-color: var(--navy);
+  box-shadow: 0 6px 14px rgba(4, 43, 81, 0.16);
+}
+
+.kelas-tile:last-child {
+  grid-column: span 2;
+}
+
+.kelas-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.kelas-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.kelas-name {
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.kelas-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+/* Warna khas tiap kelas terinspirasi show-card hompimplay */
+.kelas-c-1 { background: #FCE6F2; color: #7B1148; }
+.kelas-c-2 { background: #FFF2D6; color: #7C4700; }
+.kelas-c-3 { background: #E9F7D9; color: #2D5A00; }
+.kelas-c-4 { background: #DFF5FC; color: #054E68; }
+.kelas-c-5 { background: #DDF7EE; color: #0B5D44; }
+.kelas-c-6 { background: #EFEAFF; color: #442487; }
+.kelas-c-7 { background: #E6EAFF; color: #1E247A; }
+
+/* Widget 3: Panel Kontekstual */
+.context-card {
+  padding: 15px 16px 16px;
+}
+
+.context-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popular-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.animal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 4px;
+  border-radius: 999px;
+  background: #F6F8FC;
+  border: 1.5px solid #DCE3F2;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.animal-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.animal-chip:hover {
+  background: var(--lime);
+  border-color: var(--lime-dark);
+  transform: translateY(-2px);
+}
+
+/* Trait tracker chips saat klasifikasi */
+.trait-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trait-chip {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.trait-chip.yes {
+  background: #E7F7D6;
+  color: #2B5900;
+  border: 1px solid #B7E286;
+}
+
+.trait-chip.no {
+  background: #F3F5F9;
+  color: #5D6C7C;
+  border: 1px solid #DDE3EC;
+}
+
+.trait-empty {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Quiz scoreboard */
+.quiz-board {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--royal), #4149C9);
+  color: #ffffff;
+}
+
+.quiz-score-big {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.quiz-score-label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.86;
+}
+
+.quiz-stars {
+  display: flex;
+  gap: 6px;
+}
+
+.quiz-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.quiz-dot.done {
+  background: var(--lime);
+  color: var(--navy);
+}
+
+.quiz-dot.current {
+  background: var(--amber);
+  color: var(--navy);
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 8px 16px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- Animasi & Responsif ---------- */
+@keyframes masuk {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baris,
+  .pilihan,
+  .bg-photo,
+  .spotlight-media img {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .playground {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-card {
+    height: 70vh;
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 8px 10px 0;
+  }
+
+  .topbar-inner {
+    border-radius: 22px;
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .top-actions {
+    justify-content: space-between;
+  }
+
+  .nav-pill,
+  .nav-cta {
+    font-size: 12.5px;
+    padding: 7px 11px;
+  }
+
+  .playground {
+    padding: 0 10px;
+    margin-top: 12px;
+    gap: 14px;
+  }
+
+  .chat-card {
+    height: 74dvh;
+    border-radius: 22px;
+  }
+
+  .pesan {
+    max-width: 86%;
+  }
+
+  .kelas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kelas-tile:last-child {
+    grid-column: span 1;
+  }
+}
