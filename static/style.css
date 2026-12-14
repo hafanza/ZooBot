@@ -1052,3 +1052,17 @@ body {
     grid-column: span 1;
   }
 }
+
+/* Perbaikan tampilan ponsel */
+.input-area input { min-width: 0; }
+.chat-card { scroll-margin-top: 100px; }
+
+@media (max-width: 600px) {
+  .topbar { position: relative; top: 0; }
+  .chat-card { scroll-margin-top: 8px; }
+  .top-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+  .top-actions button { padding-inline: 4px; font-size: 12px; white-space: nowrap; }
+}
+
+/* Kepala katak di kartu Amfibi agar tidak terpotong */
+.spotlight-media img[src$="class-5.png"] { object-position: center 20%; }

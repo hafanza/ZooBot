@@ -33,30 +33,6 @@ const contextBadge = document.getElementById("context-badge");
 const contextBody = document.getElementById("context-body");
 const resetBtn = document.getElementById("tombol-reset");
 
-const IKON = {
-  "Mulai klasifikasi": "🔍",
-  "Cari kelas hewan": "🔎",
-  "Cari hewan lain": "🔎",
-  "Materi kelas": "📖",
-  "Kuis": "🎯",
-  "Kuis lagi": "🎯",
-  "Bantuan": "💡",
-  "Daftar hewan": "📋",
-  "Kenapa hasilnya begitu?": "💭",
-  "Ulang": "🔄",
-  "Menu": "🏠",
-  "Mamalia": "🦁",
-  "Burung": "🦜",
-  "Reptil": "🐢",
-  "Ikan": "🐟",
-  "Amfibi": "🐸",
-  "Serangga": "🐝",
-  "Invertebrata": "🐙",
-  "Lumba-lumba": "🐬",
-  "Kucing": "🐱",
-  "Katak": "🐸",
-};
-
 const state = {
   tahap: "menu",
   mode: "menu",
@@ -68,12 +44,6 @@ const state = {
   spotlightClassName: "Mamalia",
   sedangKirim: false,
 };
-
-function ikonDari(label) {
-  if (IKON[label]) return IKON[label] + " ";
-  if (label.indexOf("Materi ") === 0) return "📖 ";
-  return "";
-}
 
 function setLatarBelakang(url) {
   const target = url || "/static/images/bg-wildlife.jpg";
@@ -137,7 +107,7 @@ function tambahPilihan(daftar) {
   daftar.forEach(function (label) {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = ikonDari(label) + label;
+    b.textContent = label;
     b.addEventListener("click", function () {
       kirim(label);
     });
@@ -179,7 +149,7 @@ function perbaruiHeaderDanProgress(meta) {
     progressStrip.classList.add("hidden");
   } else {
     modeBadge.textContent = "Menu Utama";
-    chatSubtitle.textContent = "Asisten Random Forest · Siap membantu";
+    chatSubtitle.textContent = "Asisten Random Forest";
     progressStrip.classList.add("hidden");
   }
 }
@@ -232,12 +202,12 @@ function renderSpotlightData(data, dariCarousel) {
   state.spotlightClassName = data.kelas_nama || "Mamalia";
   if (data.tipe === "kelas" || data.tipe === "prediksi") {
     state.spotlightAskText = "Mulai klasifikasi";
-    spotlightAskBtn.textContent = "🔍 Klasifikasi Baru";
+    spotlightAskBtn.textContent = "Klasifikasi Baru";
   } else {
     state.spotlightAskText = data.ask || data.judul.split(" (")[0];
-    spotlightAskBtn.textContent = "🔎 Cek di ZooBot";
+    spotlightAskBtn.textContent = "Cek di ZooBot";
   }
-  spotlightClassBtn.textContent = "📖 Materi " + state.spotlightClassName;
+  spotlightClassBtn.textContent = "Materi " + state.spotlightClassName;
 
   tandaiKelasAktif(kid);
   setLatarBelakang(data.bg_gambar || data.gambar);
@@ -348,7 +318,7 @@ function renderContextWidget(meta) {
   }
 
   contextTitle.textContent = "Hewan Pengecualian Seru";
-  contextSub.textContent = "Sering bikin terkecoh — klik untuk tanya ZooBot";
+  contextSub.textContent = "Beberapa hewan ini sering salah dikira. Klik untuk cek faktanya.";
   contextBadge.textContent = "Klik & Cek";
   contextBody.innerHTML = "";
 
@@ -379,7 +349,7 @@ function terapkanMeta(meta) {
   if (meta.spotlight) {
     state.spotlightLock = true;
     renderSpotlightData(meta.spotlight, false);
-  } else if (state.mode === "menu") {
+  } else if (state.mode === "menu" || state.mode === "tanya") {
     state.spotlightLock = false;
     tampilkanSpotlightPopuler(state.spotlightIdx);
   }
@@ -421,6 +391,7 @@ async function kirim(teksLangsung) {
 
 async function kirimPindahKonteks(teks) {
   if (state.sedangKirim) return;
+  document.querySelector(".chat-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
   if (state.tahap === "tanya" || state.tahap === "kuis") {
     try {
       await fetch("/chat", {

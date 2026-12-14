@@ -189,6 +189,7 @@ TEKS_BANTUAN = (
     "4. Kuis: tebak kelas dari 5 hewan.\n\n"
     "Perintah:\n"
     "- menu: kembali ke menu utama\n"
+    "- kembali: ubah jawaban sebelumnya saat klasifikasi\n"
     "- ulang: mulai klasifikasi dari awal\n"
     "- daftar hewan: lihat hewan yang dikenal ZooBot\n"
     "- bantuan: menampilkan pesan ini"
@@ -348,7 +349,7 @@ def bangun_katalog():
     return {
         "kelas": kelas_list,
         "hewan_populer": populer_list,
-        "total_hewan": len(ADA_DI_DATASET) - 1 if "frog" in ADA_DI_DATASET else len(ADA_DI_DATASET),
+        "total_hewan": len(ADA_DI_DATASET),
         "total_data": len(data_latih),
     }
 
@@ -537,6 +538,8 @@ def pertanyaan_ke(idx):
     fitur, teks = PERTANYAAN[idx]
     nomor = "Pertanyaan " + str(idx + 1) + " dari " + str(len(PERTANYAAN)) + "\n"
     pilihan = PILIHAN_KAKI if fitur == "legs" else PILIHAN_YA_TIDAK
+    if idx > 0:
+        pilihan = pilihan + ["Kembali"]
     return nomor + teks, pilihan
 
 
@@ -559,6 +562,18 @@ def mulai_klasifikasi():
     session["jawaban"] = {}
     teks, pilihan = pertanyaan_ke(0)
     return "Oke, kita mulai! Bayangkan satu hewan, lalu jawab pertanyaanku.\n\n" + teks, pilihan, meta_tanya(0)
+
+
+def kembali_satu():
+    """hapus jawaban terakhir lalu tanyakan lagi pertanyaan sebelumnya"""
+    idx = session["idx"] - 1
+    jawaban = dict(session.get("jawaban", {}))
+    jawaban.pop(PERTANYAAN[idx][0], None)
+    session["jawaban"] = jawaban
+    session["idx"] = idx
+    session["tahap"] = "tanya"
+    teks, pilihan = pertanyaan_ke(idx)
+    return "Oke, jawab ulang pertanyaan ini.\n\n" + teks, pilihan, meta_tanya(idx)
 
 
 def bangun_alasan(kelas_id, jawaban, proba_urut):
@@ -639,7 +654,7 @@ def prediksi(jawaban):
             "lainnya": lainnya,
         },
     }
-    return hasil, ["Kenapa hasilnya begitu?", "Ulang", "Menu"], meta
+    return hasil, ["Kenapa hasilnya begitu?", "Kembali", "Ulang", "Menu"], meta
 
 
 # ---------------------------------------------------------------
@@ -648,6 +663,10 @@ def prediksi(jawaban):
 def proses(pesan):
     t = bersih(pesan)
     tahap = session.get("tahap", "menu")
+
+    # --- "kembali" saat klasifikasi atau di layar hasil: mundur satu pertanyaan ---
+    if t == "kembali" and tahap in ("tanya", "selesai") and session.get("idx", 0) > 0:
+        return kembali_satu()
 
     # --- perintah yang berlaku kapan saja ---
     if t in ("menu", "kembali"):
@@ -713,9 +732,11 @@ def proses(pesan):
     if en is not None:
         return jawab_cari_hewan(en)
 
-    kid = cari_nama_kelas(t)
-    if kid is not None:
-        return jawab_materi(kid)
+    # materi hanya dibuka kalau yang diminta memang nama kelasnya ("ikan", "materi ikan"),
+    # supaya "ikan paus" atau "burung hantu" tidak dijawab sebagai materi kelas
+    inti = re.sub(r"^((materi|kelas|apa itu|jelaskan|tentang|ceritakan|info|pelajari) )+", "", t)
+    if inti in KELAS_ALIAS:
+        return jawab_materi(KELAS_ALIAS[inti])
 
     if "mulai" in t:
         return mulai_klasifikasi()
